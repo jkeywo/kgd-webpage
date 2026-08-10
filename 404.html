@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Page not found | Kiwi Game Design</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/styles.css">
+
+<!-- GitHub Pages serves this file for any path that doesn't resolve to
+     a real file, keeping the original URL in the address bar. We use
+     that to turn short vanity paths into the site's hash routes, and to
+     give everything else a friendly way back home. -->
+<script>
+/* Vanity path -> in-app hash route. Keys are matched against the last
+   segment of the requested path, case-insensitively and ignoring a
+   trailing slash. */
+var REDIRECTS = {
+    "dow-new-eden": "#game/den-of-wolves-new-eden",
+};
+
+(function () {
+    var segment = location.pathname.replace(/\/+$/, "").split("/").pop().toLowerCase();
+    var target = REDIRECTS[segment];
+    if (target) {
+        // replace() so the dead vanity URL doesn't sit in history.
+        location.replace("/" + target);
+    }
+})();
+</script>
+</head>
+<body>
+
+<header>
+    <h1><img src="/images/KGDLogo.avif" width="64" height="64" alt="">Kiwi Game Design</h1>
+</header>
+
+<main id="gameView">
+    <div class="content">
+        <h1>404</h1>
+        <p>That page doesn't exist. It may have moved, or the link was mistyped.</p>
+        <p><a class="action" href="/">Return home</a></p>
+    </div>
+</main>
+
+</body>
+</html>
