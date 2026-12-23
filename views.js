@@ -103,6 +103,12 @@ export function createView({ onNavigate }) {
             const container = element("div", { className: "options-container" });
             game.options.forEach(option => container.append(buildOptionCard(option)));
             parts.push(container);
+
+            if (game.options.some(option => option.manualFulfilment)) {
+                parts.push(element("p", {
+                    text: "* This is a manual process, please allow 24 hours to receive your code.",
+                }));
+            }
         }
 
         gameContent.replaceChildren(...parts);
@@ -121,8 +127,12 @@ export function createView({ onNavigate }) {
 
         const info = element("div", { className: "option-info" });
         if (option.title) info.append(element("h3", { text: option.title }));
-        if (option.description) {
-            info.append(element("div", { html: proseToHTML(option.description) }));
+        if (option.description || option.manualFulfilment) {
+            const description = element("div", { html: proseToHTML(option.description) });
+            if (option.manualFulfilment) {
+                (description.lastElementChild || description).append("*");
+            }
+            info.append(description);
         }
         if (option.cost) info.append(element("strong", { text: option.cost }));
 

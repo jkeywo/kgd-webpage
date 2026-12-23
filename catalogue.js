@@ -109,7 +109,7 @@ function resolveOptions(entry, where, problems) {
 
     if (entry.link) {
         options.push(buildOption(
-            { link: entry.link, type: entry.link_type },
+            { link: entry.link, type: entry.link_type, manual_fulfilment: entry.manual_fulfilment },
             where,
             problems,
         ));
@@ -152,6 +152,7 @@ function buildOption(option, where, problems) {
         image: option.image || null,
         href: option.link,
         action: action || DEFAULT_ACTION,
+        manualFulfilment: option.manual_fulfilment === true,
     };
 }
 

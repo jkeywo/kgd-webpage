@@ -174,3 +174,27 @@ test("lookups", () => {
     assert.equal(findGameBySlug(catalogue, "nope"), undefined);
     assert.deepEqual(gamesInCategory(catalogue, "megagames").map(g => g.title), ["One", "Two"]);
 });
+
+test("manual fulfilment is opt-in for each acquisition option", () => {
+    const game = firstGame({
+        title: "Manual purchases",
+        options: [
+            { link: "files/guide.pdf", type: "download" },
+            { link: "https://shop/x", type: "purchase", manual_fulfilment: true },
+            { link: "https://shop/y", type: "purchase", manual_fulfilment: false },
+        ],
+    });
+
+    assert.deepEqual(game.options.map(o => o.manualFulfilment), [false, true, false]);
+});
+
+test("a top-level purchase can also opt into manual fulfilment", () => {
+    const game = firstGame({
+        title: "Manual purchase",
+        link: "https://shop/x",
+        link_type: "purchase",
+        manual_fulfilment: true,
+    });
+
+    assert.equal(game.options[0].manualFulfilment, true);
+});
